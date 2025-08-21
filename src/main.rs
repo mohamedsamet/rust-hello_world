@@ -1,14 +1,35 @@
+use std::cmp::Ordering;
 use std::io;
 
 fn main() {
     println!("Guess the number");
-    println!("Input you guess");
+    let secret: u32= rand::random_range(1..=100);
 
-    let mut guess = String::new();
-    io::stdin()
-    .read_line(&mut guess)
-    .expect("Failed to read line");
+    loop {
+        let mut guess = String::new();
+        io::stdin()
+        .read_line(&mut guess)
+        .expect("Failed to read line");
 
-    println!("You guessed : {guess}");
+        let guess_n: u32 = match guess
+        .trim()
+        .parse() {
+            Ok(num) => num,
+            Err(_) => {
+                println!("Not a valid Number Try Again ...");
+                continue;
+            },
+        };
+
+        match guess_n.cmp(&secret) {
+            Ordering::Less => println!("small Guess again"),
+            Ordering::Greater => println!("big Guess again"),
+            Ordering::Equal => {
+                println!("You win !!");
+                break;
+            }
+        }
+    }
+
 
 }
