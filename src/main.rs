@@ -11,7 +11,7 @@ fn main() {
         .read_line(&mut guess)
         .expect("Failed to read line");
 
-        let guess_n: u32 = match guess
+        let guess: u32 = match guess
         .trim()
         .parse() {
             Ok(num) => num,
@@ -20,8 +20,8 @@ fn main() {
                 continue;
             },
         };
-
-        match guess_n.cmp(&secret) {
+        
+        match &guess.cmp(&secret) {
             Ordering::Less => println!("small Guess again"),
             Ordering::Greater => println!("big Guess again"),
             Ordering::Equal => {
